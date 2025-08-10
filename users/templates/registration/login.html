@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class='mx-auto w-1/2 my-9'>
+        {% if  messages %}
+        {% for  message in  messages %}
+        <p class="px-2 py-1 success{% if message.tags == 'success' %} bg-green-600 {% endif %}">{{message}}</p>
+        {% endfor %}
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            {{form}}
+            <button type="submit" class="text-white bg-blue-500 rounded px-4 py-4 mt-3">Sign In</button>
+        </form>
+        <h3><a href="{% url 'password-reset' %}" class="hover:underline text-blue-500">Forget Password!</a></h3>
+    </div>
+{% endblock content %}
